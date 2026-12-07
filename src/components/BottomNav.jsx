@@ -18,9 +18,12 @@ export function BottomNav({ activeTab, onSelectTab }) {
     <div
       style={{
         position: 'absolute',
-        bottom: '16px',
-        left: '20px',
-        right: '20px',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        padding: '28px 18px 14px',
+        background:
+          'linear-gradient(180deg, rgba(247, 245, 240, 0) 0%, rgba(247, 245, 240, 0.78) 52%, rgba(247, 245, 240, 0.98) 100%)',
         display: 'flex',
         justifyContent: 'center',
         zIndex: 25,
@@ -33,9 +36,9 @@ export function BottomNav({ activeTab, onSelectTab }) {
           pointerEvents: 'auto',
           position: 'relative',
           width: '100%',
-          maxWidth: '256px',
-          height: '50px',
-          background: 'rgba(255, 255, 255, 0.54)',
+          maxWidth: '316px',
+          height: '56px',
+          background: 'rgba(255, 255, 255, 0.56)',
           backdropFilter: 'blur(22px) saturate(180%)',
           WebkitBackdropFilter: 'blur(22px) saturate(180%)',
           borderRadius: '999px',
@@ -44,11 +47,11 @@ export function BottomNav({ activeTab, onSelectTab }) {
           gridTemplateColumns: 'repeat(4, 1fr)',
           alignItems: 'center',
           boxShadow:
-            '0 12px 32px rgba(25, 49, 35, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+            '0 10px 28px rgba(25, 49, 35, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
           border: '1px solid rgba(255, 255, 255, 0.72)',
         }}
       >
-        {/* Sliding 3D Circular Indicator Puck */}
+        {/* Sliding Frosted Pill Indicator */}
         <div
           aria-hidden="true"
           style={{
@@ -56,7 +59,7 @@ export function BottomNav({ activeTab, onSelectTab }) {
             top: '4px',
             left: '4px',
             width: 'calc((100% - 8px) / 4)',
-            height: '42px',
+            height: '48px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -67,34 +70,19 @@ export function BottomNav({ activeTab, onSelectTab }) {
         >
           <div
             style={{
-              width: '42px',
-              height: '42px',
-              borderRadius: '50%',
+              width: '100%',
+              height: '100%',
+              borderRadius: '999px',
               background:
-                'linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(226, 234, 228, 0.68) 100%)',
-              border: '1px solid rgba(255, 255, 255, 0.85)',
+                'linear-gradient(145deg, rgba(238, 245, 240, 0.84) 0%, rgba(206, 226, 212, 0.74) 100%)',
+              border: '1px solid rgba(35, 66, 48, 0.1)',
               boxShadow:
-                '0 4px 10px rgba(25, 49, 35, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 2px 3px rgba(255, 255, 255, 0.95)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
+                '0 4px 10px rgba(35, 66, 48, 0.12), inset 0 1px 2px rgba(255, 255, 255, 0.9)',
             }}
-          >
-            <div
-              style={{
-                width: '34px',
-                height: '34px',
-                borderRadius: '50%',
-                background:
-                  'linear-gradient(145deg, rgba(228, 237, 230, 0.65) 0%, rgba(255, 255, 255, 0.78) 100%)',
-                boxShadow:
-                  'inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(255, 255, 255, 0.85)',
-              }}
-            />
-          </div>
+          />
         </div>
 
-        {/* Nav Icon Buttons */}
+        {/* Nav Icon + Label Buttons */}
         {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
           const isActive = activeTab === id;
           return (
@@ -103,24 +91,35 @@ export function BottomNav({ activeTab, onSelectTab }) {
               type="button"
               onClick={() => onSelectTab(id)}
               aria-label={label}
-              title={label}
               style={{
                 position: 'relative',
                 zIndex: 2,
-                height: '42px',
+                height: '48px',
                 display: 'flex',
+                flexDirection: 'column',
                 alignItems: 'center',
                 justifyContent: 'center',
+                gap: '2px',
                 background: 'transparent',
                 border: 'none',
                 padding: 0,
                 cursor: 'pointer',
-                color: isActive ? '#234230' : '#4E5751',
-                transition: 'color 0.2s ease, transform 0.15s ease',
-                transform: isActive ? 'scale(1.04)' : 'scale(1)',
+                color: isActive ? '#193123' : '#4E5751',
+                transition: 'color 0.2s ease',
               }}
             >
-              <Icon size={19} strokeWidth={isActive ? 2.1 : 1.75} />
+              <Icon size={18} strokeWidth={isActive ? 2.2 : 1.75} />
+              <span
+                style={{
+                  fontSize: '10px',
+                  fontWeight: isActive ? 700 : 500,
+                  lineHeight: 1.1,
+                  letterSpacing: '0.01em',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {label}
+              </span>
             </button>
           );
         })}
