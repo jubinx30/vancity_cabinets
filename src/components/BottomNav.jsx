@@ -35,16 +35,17 @@ export function BottomNav({ activeTab, onSelectTab }) {
           width: '100%',
           maxWidth: '276px',
           height: '64px',
-          background: 'rgba(255, 255, 255, 0.94)',
-          backdropFilter: 'blur(14px)',
+          background: 'rgba(255, 255, 255, 0.54)',
+          backdropFilter: 'blur(22px) saturate(180%)',
+          WebkitBackdropFilter: 'blur(22px) saturate(180%)',
           borderRadius: '999px',
           padding: '5px',
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
           alignItems: 'center',
           boxShadow:
-            '0 12px 32px rgba(25, 49, 35, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
-          border: '1px solid rgba(230, 226, 217, 0.85)',
+            '0 12px 32px rgba(25, 49, 35, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.9)',
+          border: '1px solid rgba(255, 255, 255, 0.72)',
         }}
       >
         {/* Sliding 3D Circular Indicator Puck */}
@@ -69,9 +70,11 @@ export function BottomNav({ activeTab, onSelectTab }) {
               width: '54px',
               height: '54px',
               borderRadius: '50%',
-              background: 'linear-gradient(145deg, #f4f6f4 0%, #dfe5e0 100%)',
+              background:
+                'linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(226, 234, 228, 0.68) 100%)',
+              border: '1px solid rgba(255, 255, 255, 0.85)',
               boxShadow:
-                '0 5px 12px rgba(25, 49, 35, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.95)',
+                '0 5px 12px rgba(25, 49, 35, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 2px 3px rgba(255, 255, 255, 0.95)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -82,9 +85,10 @@ export function BottomNav({ activeTab, onSelectTab }) {
                 width: '44px',
                 height: '44px',
                 borderRadius: '50%',
-                background: 'linear-gradient(145deg, #e7ece8 0%, #f5f7f5 100%)',
+                background:
+                  'linear-gradient(145deg, rgba(228, 237, 230, 0.65) 0%, rgba(255, 255, 255, 0.78) 100%)',
                 boxShadow:
-                  'inset 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 1px rgba(255, 255, 255, 0.8)',
+                  'inset 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(255, 255, 255, 0.85)',
               }}
             />
           </div>
