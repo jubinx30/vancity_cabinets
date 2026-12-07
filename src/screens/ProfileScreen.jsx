@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  ChevronLeft,
   ShieldCheck,
   Calculator,
   MapPin,
@@ -13,13 +14,24 @@ import { BRAND_INFO } from '../data/vancityData';
 import { BrandLogo } from '../components/BrandLogo';
 
 export function ProfileScreen({
+  onBack,
   onOpenCare,
   onOpenEstimate,
   onOpenConsultation,
   savedDesigns,
 }) {
   return (
-    <div className="animate-screen" style={{ padding: '14px 18px 24px' }}>
+    <div className="animate-screen" style={{ paddingBottom: '24px' }}>
+      {/* Top Bar */}
+      <div className="top-header-bar">
+        <button type="button" className="icon-btn" onClick={onBack} aria-label="Go back">
+          <ChevronLeft size={22} />
+        </button>
+        <h1 className="screen-title">Profile</h1>
+        <div style={{ width: '36px' }} />
+      </div>
+
+      <div style={{ padding: '0 18px' }}>
       {/* User Header Card */}
       <div
         style={{
@@ -176,6 +188,7 @@ export function ProfileScreen({
         >
           Book Showroom Visit
         </button>
+      </div>
       </div>
     </div>
   );

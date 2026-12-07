@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Search, Sparkles, ArrowRight } from 'lucide-react';
+import { ChevronLeft, Search, Sparkles, ArrowRight } from 'lucide-react';
 import { EXPLORE_CATALOG, BRAND_INFO } from '../data/vancityData';
 
-export function ExploreScreen({ onOpenVisualizer, onOpenEstimate, onOpenConsultation }) {
+export function ExploreScreen({ onBack, onOpenVisualizer, onOpenEstimate, onOpenConsultation }) {
   const [query, setQuery] = useState('');
 
   const filtered = EXPLORE_CATALOG.filter(
@@ -12,15 +12,20 @@ export function ExploreScreen({ onOpenVisualizer, onOpenEstimate, onOpenConsulta
   );
 
   return (
-    <div className="animate-screen" style={{ padding: '14px 18px 20px' }}>
-      <div style={{ marginBottom: '14px' }}>
-        <h1 className="serif" style={{ margin: 0, fontSize: '24px', color: '#1B241F' }}>
-          Explore Collections
-        </h1>
-        <p style={{ margin: '4px 0 0', fontSize: '13px', color: '#58635C' }}>
+    <div className="animate-screen" style={{ paddingBottom: '20px' }}>
+      {/* Top Bar */}
+      <div className="top-header-bar">
+        <button type="button" className="icon-btn" onClick={onBack} aria-label="Go back">
+          <ChevronLeft size={22} />
+        </button>
+        <h1 className="screen-title">Explore Collections</h1>
+        <div style={{ width: '36px' }} />
+      </div>
+
+      <div style={{ padding: '0 18px' }}>
+        <p style={{ margin: '0 0 12px', fontSize: '13px', color: '#58635C' }}>
           {BRAND_INFO.tagline}
         </p>
-      </div>
 
       {/* Search Bar */}
       <div
@@ -176,6 +181,7 @@ export function ExploreScreen({ onOpenVisualizer, onOpenEstimate, onOpenConsulta
             </div>
           </div>
         ))}
+      </div>
       </div>
     </div>
   );

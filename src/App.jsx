@@ -140,6 +140,7 @@ export default function App() {
 
           {screen === 'explore' && (
             <ExploreScreen
+              onBack={() => setScreen('home')}
               onOpenVisualizer={() => setScreen('visualizer')}
               onOpenEstimate={() => setScreen('estimate')}
               onOpenConsultation={() => setModal('consult')}
@@ -148,6 +149,7 @@ export default function App() {
 
           {screen === 'profile' && (
             <ProfileScreen
+              onBack={() => setScreen('home')}
               onOpenCare={() => setScreen('care')}
               onOpenEstimate={() => setScreen('estimate')}
               onOpenConsultation={() => setModal('consult')}
