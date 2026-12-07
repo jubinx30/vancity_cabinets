@@ -9,57 +9,118 @@ const NAV_ITEMS = [
 ];
 
 export function BottomNav({ activeTab, onSelectTab }) {
+  const activeIndex = Math.max(
+    0,
+    NAV_ITEMS.findIndex((item) => item.id === activeTab)
+  );
+
   return (
-    <nav
-      aria-label="Primary Navigation"
+    <div
       style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(4, 1fr)',
-        background: '#FFFFFF',
-        borderTop: '1px solid #EAE6DD',
-        padding: '8px 8px 14px',
-        flexShrink: 0,
-        zIndex: 15,
+        position: 'absolute',
+        bottom: '16px',
+        left: '20px',
+        right: '20px',
+        display: 'flex',
+        justifyContent: 'center',
+        zIndex: 25,
+        pointerEvents: 'none',
       }}
     >
-      {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
-        const isActive = activeTab === id;
-        return (
-          <button
-            key={id}
-            type="button"
-            onClick={() => onSelectTab(id)}
+      <nav
+        aria-label="Primary Navigation"
+        style={{
+          pointerEvents: 'auto',
+          position: 'relative',
+          width: '100%',
+          maxWidth: '276px',
+          height: '64px',
+          background: 'rgba(255, 255, 255, 0.94)',
+          backdropFilter: 'blur(14px)',
+          borderRadius: '999px',
+          padding: '5px',
+          display: 'grid',
+          gridTemplateColumns: 'repeat(4, 1fr)',
+          alignItems: 'center',
+          boxShadow:
+            '0 12px 32px rgba(25, 49, 35, 0.14), 0 2px 8px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9)',
+          border: '1px solid rgba(230, 226, 217, 0.85)',
+        }}
+      >
+        {/* Sliding 3D Circular Indicator Puck */}
+        <div
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            top: '5px',
+            left: '5px',
+            width: 'calc((100% - 10px) / 4)',
+            height: '54px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            transform: `translateX(${activeIndex * 100}%)`,
+            transition: 'transform 0.3s cubic-bezier(0.34, 1.4, 0.64, 1)',
+            pointerEvents: 'none',
+          }}
+        >
+          <div
             style={{
+              width: '54px',
+              height: '54px',
+              borderRadius: '50%',
+              background: 'linear-gradient(145deg, #f4f6f4 0%, #dfe5e0 100%)',
+              boxShadow:
+                '0 5px 12px rgba(25, 49, 35, 0.16), 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 2px 3px rgba(255, 255, 255, 0.95)',
               display: 'flex',
-              flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '4px',
-              background: 'none',
-              border: 'none',
-              padding: '4px 0',
-              cursor: 'pointer',
-              color: isActive ? '#234230' : '#7C857F',
-              transition: 'color 0.15s ease',
             }}
           >
-            <Icon
-              size={21}
-              strokeWidth={isActive ? 2.2 : 1.75}
-              fill={isActive && id === 'home' ? '#234230' : 'none'}
-            />
-            <span
+            <div
               style={{
-                fontSize: '11px',
-                fontWeight: isActive ? 700 : 500,
-                letterSpacing: '0.01em',
+                width: '44px',
+                height: '44px',
+                borderRadius: '50%',
+                background: 'linear-gradient(145deg, #e7ece8 0%, #f5f7f5 100%)',
+                boxShadow:
+                  'inset 0 1px 2px rgba(0, 0, 0, 0.06), 0 1px 1px rgba(255, 255, 255, 0.8)',
+              }}
+            />
+          </div>
+        </div>
+
+        {/* Nav Icon Buttons */}
+        {NAV_ITEMS.map(({ id, label, icon: Icon }) => {
+          const isActive = activeTab === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onSelectTab(id)}
+              aria-label={label}
+              title={label}
+              style={{
+                position: 'relative',
+                zIndex: 2,
+                height: '54px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: 'transparent',
+                border: 'none',
+                padding: 0,
+                cursor: 'pointer',
+                color: isActive ? '#234230' : '#4E5751',
+                transition: 'color 0.2s ease, transform 0.15s ease',
+                transform: isActive ? 'scale(1.04)' : 'scale(1)',
               }}
             >
-              {label}
-            </span>
-          </button>
-        );
-      })}
-    </nav>
+              <Icon size={21} strokeWidth={isActive ? 2.1 : 1.75} />
+            </button>
+          );
+        })}
+      </nav>
+    </div>
   );
 }

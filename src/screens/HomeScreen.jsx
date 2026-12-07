@@ -1,6 +1,24 @@
-import React from 'react';
-import { Bell, ChevronRight, Box, CalendarCheck, Headset } from 'lucide-react';
+import React, { useState } from 'react';
+import {
+  Bell,
+  ChevronRight,
+  Box,
+  Calculator,
+  Headset,
+  ShieldCheck,
+  MapPin,
+  Phone,
+  Check,
+  Clock,
+} from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { BRAND_INFO } from '../data/vancityData';
+
+const PREP_TASKS = [
+  { id: 'counters', label: 'Clear countertop edges for laser scan' },
+  { id: 'appliances', label: 'Have fridge & range model widths ready' },
+  { id: 'inspiration', label: 'Save 1–2 favorite finishes in Visualizer' },
+];
 
 export function HomeScreen({
   onNavigate,
@@ -11,8 +29,16 @@ export function HomeScreen({
   projectStage,
   savedFinish,
 }) {
+  const [checkedPrep, setCheckedPrep] = useState(['inspiration']);
+
+  const togglePrep = (id) => {
+    setCheckedPrep((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
   return (
-    <div className="animate-screen" style={{ paddingBottom: '10px' }}>
+    <div className="animate-screen" style={{ paddingBottom: '20px' }}>
       {/* Deep Forest Green Header */}
       <div
         style={{
@@ -41,7 +67,7 @@ export function HomeScreen({
                 color: '#FFFFFF',
               }}
             >
-              Vancity Home
+              Vancity Cabinets
             </span>
           </div>
 
@@ -106,7 +132,7 @@ export function HomeScreen({
             borderRadius: '20px',
             overflow: 'hidden',
             position: 'relative',
-            height: '206px',
+            height: '200px',
             boxShadow: '0 12px 28px rgba(25, 49, 35, 0.14)',
             cursor: 'pointer',
             marginBottom: '14px',
@@ -165,7 +191,7 @@ export function HomeScreen({
             boxShadow: '0 4px 16px rgba(27, 36, 31, 0.05)',
             border: '1px solid #ECE8DF',
             cursor: 'pointer',
-            marginBottom: '14px',
+            marginBottom: '12px',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -215,6 +241,9 @@ export function HomeScreen({
                 >
                   {projectStage}
                 </span>
+                <span style={{ fontSize: '11.5px', color: '#6A736D' }}>
+                  Next: Apr 30 scan
+                </span>
               </div>
             </div>
           </div>
@@ -261,12 +290,13 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* 3 Quick Action Tiles */}
+        {/* 3 Distinct Quick Action Tiles */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '10px',
+            marginBottom: '14px',
           }}
         >
           <QuickActionTile
@@ -275,15 +305,163 @@ export function HomeScreen({
             onClick={() => onNavigate('visualizer')}
           />
           <QuickActionTile
-            icon={CalendarCheck}
-            label="Track my project"
-            onClick={() => onNavigate('timeline')}
+            icon={Calculator}
+            label="Build my estimate"
+            onClick={() => onNavigate('estimate')}
           />
           <QuickActionTile
             icon={Headset}
             label="Book a consultation"
             onClick={onOpenConsultation}
           />
+        </div>
+
+        {/* Interactive Measurement Prep Checklist */}
+        <div
+          style={{
+            background: '#FFFFFF',
+            borderRadius: '18px',
+            padding: '14px 16px',
+            border: '1px solid #ECE8DF',
+            boxShadow: '0 4px 14px rgba(27, 36, 31, 0.04)',
+            marginBottom: '12px',
+          }}
+        >
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '10px',
+            }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+              <Clock size={16} color="#234230" />
+              <h3 style={{ margin: 0, fontSize: '14.5px', fontWeight: 700, color: '#1B241F' }}>
+                Prep for Apr 30 Visit
+              </h3>
+            </div>
+            <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#234230' }}>
+              {checkedPrep.length}/{PREP_TASKS.length} done
+            </span>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            {PREP_TASKS.map((task) => {
+              const done = checkedPrep.includes(task.id);
+              return (
+                <button
+                  key={task.id}
+                  type="button"
+                  onClick={() => togglePrep(task.id)}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '20px',
+                      height: '20px',
+                      borderRadius: '50%',
+                      background: done ? '#234230' : '#ECE8DF',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      flexShrink: 0,
+                      transition: 'background 0.15s ease',
+                    }}
+                  >
+                    <Check size={12} color={done ? '#FFFFFF' : '#8A938D'} strokeWidth={2.7} />
+                  </div>
+                  <span
+                    style={{
+                      fontSize: '13px',
+                      color: done ? '#6A736D' : '#1B241F',
+                      textDecoration: done ? 'line-through' : 'none',
+                      fontWeight: 500,
+                    }}
+                  >
+                    {task.label}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Cabinet Care & Warranty Shortcut */}
+        <button
+          type="button"
+          onClick={() => onNavigate('care')}
+          style={{
+            width: '100%',
+            background: '#E4EDE6',
+            border: '1px solid #D3E0D6',
+            borderRadius: '16px',
+            padding: '13px 14px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            cursor: 'pointer',
+            textAlign: 'left',
+            marginBottom: '12px',
+          }}
+        >
+          <div
+            style={{
+              width: '36px',
+              height: '36px',
+              borderRadius: '11px',
+              background: '#234230',
+              color: '#FFFFFF',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <ShieldCheck size={18} />
+          </div>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1B241F' }}>
+              Keep your cabinets beautiful
+            </div>
+            <div style={{ fontSize: '12px', color: '#4E5B53', marginTop: '1px' }}>
+              Care guide &amp; hinge adjustment support
+            </div>
+          </div>
+          <ChevronRight size={18} color="#234230" />
+        </button>
+
+        {/* Surrey Showroom & Service Area Card */}
+        <div
+          style={{
+            background: '#FFFFFF',
+            borderRadius: '16px',
+            padding: '14px',
+            border: '1px solid #ECE8DF',
+          }}
+        >
+          <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1B241F', marginBottom: '8px' }}>
+            Surrey Showroom &amp; Service Area
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#58635C' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+              <MapPin size={14} color="#234230" />
+              <span>{BRAND_INFO.address}</span>
+            </div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
+              <Phone size={14} color="#234230" />
+              <span>{BRAND_INFO.phone} • Mon–Sat 9am–5pm</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>

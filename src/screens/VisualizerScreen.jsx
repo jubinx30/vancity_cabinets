@@ -16,8 +16,7 @@ export function VisualizerScreen({
 
   const displayedImage =
     viewMode === 'before' ? '/images/kitchen-oak.jpg' : selectedFinish.image;
-  const displayedFilter =
-    viewMode === 'before' ? 'brightness(0.95) saturate(0.85)' : selectedFinish.filterStyle;
+  const displayedFilter = viewMode === 'before' ? 'none' : selectedFinish.filterStyle;
 
   return (
     <div className="animate-screen" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>

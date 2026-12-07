@@ -33,8 +33,8 @@ export const CABINET_FINISHES = [
     name: 'Soft White',
     swatch: '#f1eee8',
     solidColor: '#f1eee8',
-    image: '/images/kitchen-oak.jpg',
-    filterStyle: 'saturate(0.18) brightness(1.14) contrast(0.96)',
+    image: '/images/kitchen-white.jpg',
+    filterStyle: 'none',
     description: 'Crisp painted lacquer in warm gallery white',
   },
   {
@@ -51,8 +51,8 @@ export const CABINET_FINISHES = [
     name: 'Warm Taupe',
     swatch: '#9c9388',
     solidColor: '#9c9388',
-    image: '/images/kitchen-forest.jpg',
-    filterStyle: 'saturate(0.35) sepia(0.22) brightness(1.06)',
+    image: '/images/kitchen-taupe.jpg',
+    filterStyle: 'none',
     description: 'Neutral cashmere taupe with soft matte sheen',
   },
 ];
