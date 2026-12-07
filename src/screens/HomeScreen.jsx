@@ -1,24 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
 import {
   Bell,
   ChevronRight,
   Box,
-  Calculator,
+  CalendarCheck,
   Headset,
+  Calculator,
   ShieldCheck,
   MapPin,
   Phone,
-  Check,
   Clock,
+  Sparkles,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
-import { BRAND_INFO } from '../data/vancityData';
-
-const PREP_TASKS = [
-  { id: 'counters', label: 'Clear countertop edges for laser scan' },
-  { id: 'appliances', label: 'Have fridge & range model widths ready' },
-  { id: 'inspiration', label: 'Save 1–2 favorite finishes in Visualizer' },
-];
+import { BRAND_INFO, CABINET_FINISHES, EXPLORE_CATALOG } from '../data/vancityData';
 
 export function HomeScreen({
   onNavigate,
@@ -29,14 +24,6 @@ export function HomeScreen({
   projectStage,
   savedFinish,
 }) {
-  const [checkedPrep, setCheckedPrep] = useState(['inspiration']);
-
-  const togglePrep = (id) => {
-    setCheckedPrep((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
-  };
-
   return (
     <div className="animate-screen" style={{ paddingBottom: '20px' }}>
       {/* Deep Forest Green Header */}
@@ -241,9 +228,6 @@ export function HomeScreen({
                 >
                   {projectStage}
                 </span>
-                <span style={{ fontSize: '11.5px', color: '#6A736D' }}>
-                  Next: Apr 30 scan
-                </span>
               </div>
             </div>
           </div>
@@ -290,13 +274,13 @@ export function HomeScreen({
           </div>
         </div>
 
-        {/* 3 Distinct Quick Action Tiles */}
+        {/* 3 Quick Action Tiles */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '10px',
-            marginBottom: '14px',
+            marginBottom: '16px',
           }}
         >
           <QuickActionTile
@@ -305,9 +289,9 @@ export function HomeScreen({
             onClick={() => onNavigate('visualizer')}
           />
           <QuickActionTile
-            icon={Calculator}
-            label="Build my estimate"
-            onClick={() => onNavigate('estimate')}
+            icon={CalendarCheck}
+            label="Track my project"
+            onClick={() => onNavigate('timeline')}
           />
           <QuickActionTile
             icon={Headset}
@@ -316,108 +300,28 @@ export function HomeScreen({
           />
         </div>
 
-        {/* Interactive Measurement Prep Checklist */}
-        <div
-          style={{
-            background: '#FFFFFF',
-            borderRadius: '18px',
-            padding: '14px 16px',
-            border: '1px solid #ECE8DF',
-            boxShadow: '0 4px 14px rgba(27, 36, 31, 0.04)',
-            marginBottom: '12px',
-          }}
-        >
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              marginBottom: '10px',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <Clock size={16} color="#234230" />
-              <h3 style={{ margin: 0, fontSize: '14.5px', fontWeight: 700, color: '#1B241F' }}>
-                Prep for Apr 30 Visit
-              </h3>
-            </div>
-            <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#234230' }}>
-              {checkedPrep.length}/{PREP_TASKS.length} done
-            </span>
-          </div>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-            {PREP_TASKS.map((task) => {
-              const done = checkedPrep.includes(task.id);
-              return (
-                <button
-                  key={task.id}
-                  type="button"
-                  onClick={() => togglePrep(task.id)}
-                  style={{
-                    background: 'none',
-                    border: 'none',
-                    padding: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '20px',
-                      height: '20px',
-                      borderRadius: '50%',
-                      background: done ? '#234230' : '#ECE8DF',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      flexShrink: 0,
-                      transition: 'background 0.15s ease',
-                    }}
-                  >
-                    <Check size={12} color={done ? '#FFFFFF' : '#8A938D'} strokeWidth={2.7} />
-                  </div>
-                  <span
-                    style={{
-                      fontSize: '13px',
-                      color: done ? '#6A736D' : '#1B241F',
-                      textDecoration: done ? 'line-through' : 'none',
-                      fontWeight: 500,
-                    }}
-                  >
-                    {task.label}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Cabinet Care & Warranty Shortcut */}
+        {/* Upcoming Site Visit Banner */}
         <button
           type="button"
-          onClick={() => onNavigate('care')}
+          onClick={() => onNavigate('timeline')}
           style={{
             width: '100%',
             background: '#E4EDE6',
             border: '1px solid #D3E0D6',
             borderRadius: '16px',
-            padding: '13px 14px',
+            padding: '12px 14px',
             display: 'flex',
             alignItems: 'center',
             gap: '12px',
             cursor: 'pointer',
             textAlign: 'left',
-            marginBottom: '12px',
+            marginBottom: '16px',
           }}
         >
           <div
             style={{
-              width: '36px',
-              height: '36px',
+              width: '38px',
+              height: '38px',
               borderRadius: '11px',
               background: '#234230',
               color: '#FFFFFF',
@@ -427,20 +331,285 @@ export function HomeScreen({
               flexShrink: 0,
             }}
           >
-            <ShieldCheck size={18} />
+            <Clock size={18} />
           </div>
-          <div style={{ flex: 1 }}>
-            <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1B241F' }}>
-              Keep your cabinets beautiful
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#3F5246' }}>
+              Next Appointment • Apr 30
             </div>
-            <div style={{ fontSize: '12px', color: '#4E5B53', marginTop: '1px' }}>
-              Care guide &amp; hinge adjustment support
+            <div style={{ fontSize: '14px', fontWeight: 700, color: '#1B241F', marginTop: '1px' }}>
+              Laser Measurements (10:00 AM)
             </div>
           </div>
           <ChevronRight size={18} color="#234230" />
         </button>
 
-        {/* Surrey Showroom & Service Area Card */}
+        {/* Signature Cabinet Finishes Strip */}
+        <div style={{ marginBottom: '16px' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '10px',
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#1B241F' }}>
+              Signature Finishes
+            </h3>
+            <button
+              type="button"
+              onClick={() => onNavigate('visualizer')}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                fontSize: '12.5px',
+                fontWeight: 600,
+                color: '#234230',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '3px',
+              }}
+            >
+              <Sparkles size={13} />
+              Try in AR
+            </button>
+          </div>
+
+          <div
+            style={{
+              background: '#FFFFFF',
+              borderRadius: '16px',
+              padding: '12px',
+              border: '1px solid #ECE8DF',
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, 1fr)',
+              gap: '8px',
+            }}
+          >
+            {CABINET_FINISHES.map((finish) => {
+              const isSaved = savedFinish?.id === finish.id;
+              return (
+                <button
+                  key={finish.id}
+                  type="button"
+                  onClick={() => onNavigate('visualizer')}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    padding: 0,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    gap: '6px',
+                    cursor: 'pointer',
+                  }}
+                >
+                  <div
+                    style={{
+                      width: '44px',
+                      height: '44px',
+                      borderRadius: '50%',
+                      background: finish.swatch,
+                      border: isSaved ? '2.5px solid #234230' : '1px solid rgba(0,0,0,0.1)',
+                      boxShadow: isSaved ? '0 0 0 2px #E4EDE6' : 'none',
+                    }}
+                  />
+                  <span
+                    style={{
+                      fontSize: '11px',
+                      fontWeight: isSaved ? 700 : 500,
+                      color: isSaved ? '#234230' : '#58635C',
+                      textAlign: 'center',
+                      lineHeight: 1.2,
+                    }}
+                  >
+                    {finish.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Estimate & Care Tools */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: '1fr 1fr',
+            gap: '10px',
+            marginBottom: '16px',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => onNavigate('estimate')}
+            style={{
+              background: '#FFFFFF',
+              border: '1px solid #ECE8DF',
+              borderRadius: '16px',
+              padding: '13px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: '8px',
+              cursor: 'pointer',
+              textAlign: 'left',
+              boxShadow: '0 3px 10px rgba(27, 36, 31, 0.03)',
+            }}
+          >
+            <div
+              style={{
+                width: '34px',
+                height: '34px',
+                borderRadius: '10px',
+                background: '#E4EDE6',
+                color: '#234230',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Calculator size={17} />
+            </div>
+            <div>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1B241F' }}>
+                Build Estimate
+              </div>
+              <div style={{ fontSize: '11.5px', color: '#6A736D', marginTop: '2px' }}>
+                Cabinets &amp; quartz
+              </div>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('care')}
+            style={{
+              background: '#FFFFFF',
+              border: '1px solid #ECE8DF',
+              borderRadius: '16px',
+              padding: '13px',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'flex-start',
+              gap: '8px',
+              cursor: 'pointer',
+              textAlign: 'left',
+              boxShadow: '0 3px 10px rgba(27, 36, 31, 0.03)',
+            }}
+          >
+            <div
+              style={{
+                width: '34px',
+                height: '34px',
+                borderRadius: '10px',
+                background: '#F4F2EC',
+                color: '#234230',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <ShieldCheck size={17} />
+            </div>
+            <div>
+              <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1B241F' }}>
+                Care &amp; Support
+              </div>
+              <div style={{ fontSize: '11.5px', color: '#6A736D', marginTop: '2px' }}>
+                Hinge &amp; wood care
+              </div>
+            </div>
+          </button>
+        </div>
+
+        {/* Featured Services Carousel */}
+        <div style={{ marginBottom: '16px' }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              marginBottom: '10px',
+            }}
+          >
+            <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#1B241F' }}>
+              Crafted for Your Home
+            </h3>
+            <button
+              type="button"
+              onClick={() => onNavigate('explore')}
+              style={{
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                fontSize: '12.5px',
+                fontWeight: 600,
+                color: '#234230',
+                cursor: 'pointer',
+              }}
+            >
+              See all
+            </button>
+          </div>
+
+          <div
+            style={{
+              display: 'flex',
+              gap: '10px',
+              overflowX: 'auto',
+              paddingBottom: '4px',
+              scrollbarWidth: 'none',
+            }}
+          >
+            {EXPLORE_CATALOG.slice(0, 3).map((item) => (
+              <div
+                key={item.id}
+                onClick={() => onNavigate('explore')}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && onNavigate('explore')}
+                style={{
+                  minWidth: '192px',
+                  background: '#FFFFFF',
+                  borderRadius: '16px',
+                  overflow: 'hidden',
+                  border: '1px solid #ECE8DF',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                }}
+              >
+                <img
+                  src={item.image}
+                  alt={item.title}
+                  style={{ width: '100%', height: '94px', objectFit: 'cover', display: 'block' }}
+                />
+                <div style={{ padding: '10px 12px' }}>
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#1B241F' }}>
+                    {item.title}
+                  </div>
+                  <div
+                    style={{
+                      fontSize: '11.5px',
+                      color: '#6A736D',
+                      marginTop: '3px',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    {item.subtitle}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Surrey Showroom Contact Card */}
         <div
           style={{
             background: '#FFFFFF',
@@ -450,7 +619,7 @@ export function HomeScreen({
           }}
         >
           <div style={{ fontSize: '13.5px', fontWeight: 700, color: '#1B241F', marginBottom: '8px' }}>
-            Surrey Showroom &amp; Service Area
+            Surrey Showroom &amp; Lower Mainland
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#58635C' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
@@ -459,7 +628,7 @@ export function HomeScreen({
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '7px' }}>
               <Phone size={14} color="#234230" />
-              <span>{BRAND_INFO.phone} • Mon–Sat 9am–5pm</span>
+              <span>{BRAND_INFO.phone}</span>
             </div>
           </div>
         </div>

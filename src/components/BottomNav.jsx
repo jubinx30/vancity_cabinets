@@ -33,13 +33,13 @@ export function BottomNav({ activeTab, onSelectTab }) {
           pointerEvents: 'auto',
           position: 'relative',
           width: '100%',
-          maxWidth: '276px',
-          height: '64px',
+          maxWidth: '256px',
+          height: '50px',
           background: 'rgba(255, 255, 255, 0.54)',
           backdropFilter: 'blur(22px) saturate(180%)',
           WebkitBackdropFilter: 'blur(22px) saturate(180%)',
           borderRadius: '999px',
-          padding: '5px',
+          padding: '4px',
           display: 'grid',
           gridTemplateColumns: 'repeat(4, 1fr)',
           alignItems: 'center',
@@ -53,10 +53,10 @@ export function BottomNav({ activeTab, onSelectTab }) {
           aria-hidden="true"
           style={{
             position: 'absolute',
-            top: '5px',
-            left: '5px',
-            width: 'calc((100% - 10px) / 4)',
-            height: '54px',
+            top: '4px',
+            left: '4px',
+            width: 'calc((100% - 8px) / 4)',
+            height: '42px',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
@@ -67,14 +67,14 @@ export function BottomNav({ activeTab, onSelectTab }) {
         >
           <div
             style={{
-              width: '54px',
-              height: '54px',
+              width: '42px',
+              height: '42px',
               borderRadius: '50%',
               background:
                 'linear-gradient(145deg, rgba(255, 255, 255, 0.82) 0%, rgba(226, 234, 228, 0.68) 100%)',
               border: '1px solid rgba(255, 255, 255, 0.85)',
               boxShadow:
-                '0 5px 12px rgba(25, 49, 35, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 2px 3px rgba(255, 255, 255, 0.95)',
+                '0 4px 10px rgba(25, 49, 35, 0.14), 0 1px 3px rgba(0, 0, 0, 0.06), inset 0 2px 3px rgba(255, 255, 255, 0.95)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -82,8 +82,8 @@ export function BottomNav({ activeTab, onSelectTab }) {
           >
             <div
               style={{
-                width: '44px',
-                height: '44px',
+                width: '34px',
+                height: '34px',
                 borderRadius: '50%',
                 background:
                   'linear-gradient(145deg, rgba(228, 237, 230, 0.65) 0%, rgba(255, 255, 255, 0.78) 100%)',
@@ -107,7 +107,7 @@ export function BottomNav({ activeTab, onSelectTab }) {
               style={{
                 position: 'relative',
                 zIndex: 2,
-                height: '54px',
+                height: '42px',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -120,7 +120,7 @@ export function BottomNav({ activeTab, onSelectTab }) {
                 transform: isActive ? 'scale(1.04)' : 'scale(1)',
               }}
             >
-              <Icon size={21} strokeWidth={isActive ? 2.1 : 1.75} />
+              <Icon size={19} strokeWidth={isActive ? 2.1 : 1.75} />
             </button>
           );
         })}
